@@ -4,77 +4,81 @@ A curated guide to open-source robotics software: middleware, control, planning,
 
 **29 curated projects and resources.** Last source review: **2 December 2026**.
 
-Use this directory to choose components for a robotics stack. Simulators are indexed in RoboSim, particular policies and checkpoints in RoboModels, and operator interfaces in RoboTeleop. A library’s role is stated so an optimizer, a visualizer and a complete robot framework are not presented as interchangeable.
+Choose components by their role in the robotics stack. RoboSim indexes simulators, RoboModels indexes policies/checkpoints, and RoboTeleop indexes operator interfaces and collection systems. Entries span open-source license families.
 
-Projects are included across open-source license families. Follow the upstream guide and choose a compatible release/ROS distribution rather than combining arbitrary latest versions.
+**Availability:** **Source** means upstream code is public. Optional professional features, hosted services, plugins and dependencies may have separate terms. Choose a compatible release or ROS distribution across the stack.
 
 ## Contents
 
-- [Robot middleware control and navigation](#robot-middleware-control-and-navigation)
-- [Kinematics dynamics planning and optimization](#kinematics-dynamics-planning-and-optimization)
-- [Perception mapping and state estimation](#perception-mapping-and-state-estimation)
+- [Robot middleware, control and navigation](#robot-middleware-control-and-navigation)
+- [Kinematics, dynamics, planning and optimization](#kinematics-dynamics-planning-and-optimization)
+- [Perception, mapping and state estimation](#perception-mapping-and-state-estimation)
 - [Visualization and debugging](#visualization-and-debugging)
 - [Recording formats and data transport](#recording-formats-and-data-transport)
 - [Robot learning and experiment libraries](#robot-learning-and-experiment-libraries)
+- [Choosing components](#choosing-components)
+- [Related directories](#related-directories)
+- [Contributing and review](#contributing-and-review)
+- [License](#license)
 
-## Robot middleware control and navigation
+## Robot middleware, control and navigation
 
-| Project and official guide | What it provides | Availability and conditions |
+| Project | What it provides | Available artifacts and terms |
 |---|---|---|
-| [ROS 2](https://github.com/ros2/ros2) · [guide](https://github.com/ros2/ros2/blob/master/README.md) | Robot middleware ecosystem, source manifests and links to supported distributions. | Start from a named ROS distribution. The metarepository assembles separately licensed packages; inspect package-level licenses and compatibility. |
-| [ros2_control](https://github.com/ros-controls/ros2_control) · [guide](https://github.com/ros-controls/ros2_control/blob/master/README.md) | Hardware interfaces, controller lifecycle and real-time control framework for ROS 2. | Requires a robot hardware plugin and controller configuration. [Apache-2.0 code](https://github.com/ros-controls/ros2_control/blob/master/LICENSE). |
-| [MoveIt 2](https://github.com/moveit/moveit2) · [guide](https://github.com/moveit/moveit2/blob/main/README.md) | Manipulation planning, kinematics, collision checking and execution integrations. | Robot models, planning groups and execution controllers require configuration. [BSD-3-Clause code](https://github.com/moveit/moveit2/blob/main/LICENSE.txt). |
-| [Nav2](https://github.com/ros-navigation/navigation2) · [guide](https://github.com/ros-navigation/navigation2/blob/main/README.md) | ROS 2 navigation, planning, control and behavior-tree integration. | Requires compatible localization, maps/sensors and a mobile-base interface. [Package-specific Apache-2.0 / BSD-3-Clause / LGPL terms](https://github.com/ros-navigation/navigation2/blob/main/LICENSE). |
+| [ROS 2](https://github.com/ros2/ros2) | Robot middleware ecosystem, source manifests and links to supported distributions. | **Source** · Distribution manifests; licenses and compatibility are package-specific. |
+| [ros2_control](https://github.com/ros-controls/ros2_control) | Hardware interfaces, controller lifecycle and real-time control framework for ROS 2. | **Source** · [Apache-2.0 code](https://github.com/ros-controls/ros2_control/blob/master/LICENSE); requires a robot hardware plugin. |
+| [MoveIt 2](https://github.com/moveit/moveit2) | Manipulation planning, kinematics, collision checking and execution integrations. | **Source** · [BSD-3-Clause code](https://github.com/moveit/moveit2/blob/main/LICENSE.txt); configure robot models, planning groups and controllers. |
+| [Nav2](https://github.com/ros-navigation/navigation2) | ROS 2 navigation, planning, control and behavior-tree integration. | **Source** · [Package-specific Apache-2.0 / BSD-3-Clause / LGPL terms](https://github.com/ros-navigation/navigation2/blob/main/LICENSE); navigation stack with package-specific terms. |
 
-## Kinematics dynamics planning and optimization
+## Kinematics, dynamics, planning and optimization
 
-| Project and official guide | What it provides | Availability and conditions |
+| Project | What it provides | Available artifacts and terms |
 |---|---|---|
-| [Pinocchio](https://github.com/stack-of-tasks/pinocchio) · [guide](https://github.com/stack-of-tasks/pinocchio/blob/master/README.md) | Rigid-body kinematics, dynamics and derivatives for articulated robots. | Computation library; provide a robot model and integrate a controller. [BSD-2-Clause code](https://github.com/stack-of-tasks/pinocchio/blob/master/LICENSE). |
-| [OMPL](https://github.com/ompl/ompl) · [guide](https://github.com/ompl/ompl/blob/main/README.md) | Sampling-based motion-planning algorithms. | Define state spaces, validity/collision checks and constraints. [BSD-3-Clause code](https://github.com/ompl/ompl/blob/main/LICENSE). |
-| [Klampt](https://github.com/krishauser/Klampt) · [guide](https://github.com/krishauser/Klampt/blob/master/README.md) | Robot modeling, planning, simulation and visualization toolkit. | Useful for prototyping complete robot workflows; optional dependencies have separate notices. [BSD-3-Clause code](https://github.com/krishauser/Klampt/blob/master/LICENSE). |
-| [CasADi](https://github.com/casadi/casadi) · [guide](https://github.com/casadi/casadi/blob/main/README.md) | Symbolic differentiation and numerical optimization for control problems. | Build the model, cost and constraints; solver plugins can add terms. [LGPL-3.0 license](https://github.com/casadi/casadi/blob/main/LICENSE.txt). |
-| [Crocoddyl](https://github.com/loco-3d/crocoddyl) · [guide](https://github.com/loco-3d/crocoddyl/blob/master/README.md) | Optimal control for robot dynamics and contact-rich motion. | Requires robot-specific dynamics, costs and contact definitions. [BSD-3-Clause code](https://github.com/loco-3d/crocoddyl/blob/master/LICENSE). |
-| [Ruckig](https://github.com/pantor/ruckig) · [guide](https://github.com/pantor/ruckig/blob/main/README.md) | Online trajectory generation with velocity, acceleration and jerk limits. | Community source and separately offered professional features have different availability. [MIT community code](https://github.com/pantor/ruckig/blob/main/LICENSE). |
-| [Drake](https://github.com/RobotLocomotion/drake) · [guide](https://github.com/RobotLocomotion/drake/blob/master/README.md) | Multibody modeling, optimization and control tools. | Provides modeling/solver components, not a ready policy for every robot. [BSD-3-Clause code](https://github.com/RobotLocomotion/drake/blob/master/LICENSE.TXT); solver/dependency notices apply. |
-| [Flexible Collision Library](https://github.com/flexible-collision-library/fcl) · [guide](https://github.com/flexible-collision-library/fcl/blob/master/README.md) | Collision, distance and proximity queries for geometric models. | Integrate with robot geometry and a planner/controller. [BSD-3-Clause code](https://github.com/flexible-collision-library/fcl/blob/master/LICENSE). |
+| [Pinocchio](https://github.com/stack-of-tasks/pinocchio) | Rigid-body kinematics, dynamics and derivatives for articulated robots. | **Source** · [BSD-2-Clause code](https://github.com/stack-of-tasks/pinocchio/blob/master/LICENSE); requires an articulated robot model. |
+| [OMPL](https://github.com/ompl/ompl) | Sampling-based motion-planning algorithms. | **Source** · [BSD-3-Clause code](https://github.com/ompl/ompl/blob/main/LICENSE); supply validity checks and state-space definitions. |
+| [Klampt](https://github.com/krishauser/Klampt) | Robot modeling, planning, simulation and visualization toolkit. | **Source** · [BSD-3-Clause code](https://github.com/krishauser/Klampt/blob/master/LICENSE); optional dependencies carry separate notices. |
+| [CasADi](https://github.com/casadi/casadi) | Symbolic differentiation and numerical optimization for control problems. | **Source** · [LGPL-3.0 license](https://github.com/casadi/casadi/blob/main/LICENSE.txt); solver plugins may add terms. |
+| [Crocoddyl](https://github.com/loco-3d/crocoddyl) | Optimal control for robot dynamics and contact-rich motion. | **Source** · [BSD-3-Clause code](https://github.com/loco-3d/crocoddyl/blob/master/LICENSE); provide dynamics, costs and contact definitions. |
+| [Ruckig](https://github.com/pantor/ruckig) | Online trajectory generation with velocity, acceleration and jerk limits. | **Source** · [MIT community code](https://github.com/pantor/ruckig/blob/main/LICENSE); professional features are separately offered. |
+| [Drake](https://github.com/RobotLocomotion/drake) | Multibody modeling, optimization and control tools. | **Source** · [BSD-3-Clause code](https://github.com/RobotLocomotion/drake/blob/master/LICENSE.TXT); solver/dependency notices apply. |
+| [Flexible Collision Library](https://github.com/flexible-collision-library/fcl) | Collision, distance and proximity queries for geometric models. | **Source** · [BSD-3-Clause code](https://github.com/flexible-collision-library/fcl/blob/master/LICENSE); integrate robot geometry with a planner/controller. |
 
-## Perception mapping and state estimation
+## Perception, mapping and state estimation
 
-| Project and official guide | What it provides | Availability and conditions |
+| Project | What it provides | Available artifacts and terms |
 |---|---|---|
-| [Open3D](https://github.com/isl-org/Open3D) · [guide](https://github.com/isl-org/Open3D/blob/main/README.md) | Point-cloud, mesh, reconstruction and 3D processing tools. | General geometry infrastructure; robot frames and sensor calibration remain application responsibilities. [MIT code](https://github.com/isl-org/Open3D/blob/main/LICENSE). |
-| [Point Cloud Library](https://github.com/PointCloudLibrary/pcl) · [guide](https://github.com/PointCloudLibrary/pcl/blob/master/README.md) | Point-cloud filtering, features, registration and segmentation. | Library components for 3D perception pipelines. [BSD-3-Clause code](https://github.com/PointCloudLibrary/pcl/blob/master/LICENSE.txt); dependencies have their own terms. |
-| [RTAB-Map](https://github.com/introlab/rtabmap) · [guide](https://github.com/introlab/rtabmap/blob/master/README.md) | RGB-D, stereo and lidar SLAM with mapping and localization tools. | Match sensor inputs and ROS integrations to the release. [BSD-3-Clause code](https://github.com/introlab/rtabmap/blob/master/LICENSE). |
-| [ORB-SLAM3](https://github.com/UZ-SLAMLab/ORB_SLAM3) · [guide](https://github.com/UZ-SLAMLab/ORB_SLAM3/blob/master/README.md) | Visual, visual-inertial and multi-map SLAM. | Camera models, calibration and sensor timing affect results. [GPL-3.0 source](https://github.com/UZ-SLAMLab/ORB_SLAM3/blob/master/LICENSE); check dependencies and alternative licensing offers separately. |
-| [SLAM Toolbox](https://github.com/SteveMacenski/slam_toolbox) · [guide](https://github.com/SteveMacenski/slam_toolbox/blob/master/README.md) | ROS-oriented 2D mapping, localization and serialized pose-graph workflows. | Primarily a laser-based mobile-robot SLAM stack. [LGPL-2.1 license](https://github.com/SteveMacenski/slam_toolbox/blob/master/LICENSE); inspect package/dependency notices. |
-| [GTSAM](https://github.com/borglab/gtsam) · [guide](https://github.com/borglab/gtsam/blob/master/README.md) | Factor-graph optimization for estimation, localization and mapping. | Requires an application-specific factor graph and sensor models. [BSD-3-Clause core](https://github.com/borglab/gtsam/blob/master/LICENSE.BSD); third-party notices are listed upstream. |
+| [Open3D](https://github.com/isl-org/Open3D) | Point-cloud, mesh, reconstruction and 3D processing tools. | **Source** · [MIT code](https://github.com/isl-org/Open3D/blob/main/LICENSE); general 3D geometry processing. |
+| [Point Cloud Library](https://github.com/PointCloudLibrary/pcl) | Point-cloud filtering, features, registration and segmentation. | **Source** · [BSD-3-Clause code](https://github.com/PointCloudLibrary/pcl/blob/master/LICENSE.txt); dependency notices apply. |
+| [RTAB-Map](https://github.com/introlab/rtabmap) | RGB-D, stereo and lidar SLAM with mapping and localization tools. | **Source** · [BSD-3-Clause code](https://github.com/introlab/rtabmap/blob/master/LICENSE); sensor and ROS integrations are release-specific. |
+| [ORB-SLAM3](https://github.com/UZ-SLAMLab/ORB_SLAM3) | Visual, visual-inertial and multi-map SLAM. | **Source** · [GPL-3.0 source](https://github.com/UZ-SLAMLab/ORB_SLAM3/blob/master/LICENSE); inspect dependency and alternative-license terms. |
+| [SLAM Toolbox](https://github.com/SteveMacenski/slam_toolbox) | ROS-oriented 2D mapping, localization and serialized pose-graph workflows. | **Source** · [LGPL-2.1 license](https://github.com/SteveMacenski/slam_toolbox/blob/master/LICENSE); 2D laser-based mapping/localization. |
+| [GTSAM](https://github.com/borglab/gtsam) | Factor-graph optimization for estimation, localization and mapping. | **Source** · [BSD-3-Clause core](https://github.com/borglab/gtsam/blob/master/LICENSE.BSD); bundled third-party notices apply. |
 
 ## Visualization and debugging
 
-| Project and official guide | What it provides | Availability and conditions |
+| Project | What it provides | Available artifacts and terms |
 |---|---|---|
-| [RViz 2](https://github.com/ros2/rviz) · [guide](https://github.com/ros2/rviz/blob/rolling/README.md) | ROS visualization of robot models, sensors, transforms and markers. | Visualization component, not a physics simulator. [Clear BSD root license](https://github.com/ros2/rviz/blob/rolling/LICENSE); inspect individual packages and dependencies. |
-| [PlotJuggler](https://github.com/facontidavide/PlotJuggler) · [guide](https://github.com/facontidavide/PlotJuggler/blob/main/README.md) | Time-series inspection, streaming and plotting for robot signals. | Useful for telemetry and controller diagnosis. [MPL-2.0 code](https://github.com/facontidavide/PlotJuggler/blob/main/LICENSE); plugins may have separate notices. |
-| [Meshcat](https://github.com/meshcat-dev/meshcat) · [guide](https://github.com/meshcat-dev/meshcat/blob/master/Readme.md) | Browser-based 3D visualization with remote scene updates. | A visualizer for application-generated geometry, not a robot dynamics engine. [MIT code](https://github.com/meshcat-dev/meshcat/blob/master/LICENSE). |
-| [Rerun](https://github.com/rerun-io/rerun) · [guide](https://github.com/rerun-io/rerun/blob/main/README.md) | Multimodal data logging, visualization and recording/query tools. | Open-source SDK/viewer; inspect separately offered services and features. [MIT](https://github.com/rerun-io/rerun/blob/main/LICENSE-MIT) or [Apache-2.0](https://github.com/rerun-io/rerun/blob/main/LICENSE-APACHE). |
+| [RViz 2](https://github.com/ros2/rviz) | ROS visualization of robot models, sensors, transforms and markers. | **Source** · [Clear BSD root license](https://github.com/ros2/rviz/blob/rolling/LICENSE); inspect individual packages/dependencies. |
+| [PlotJuggler](https://github.com/facontidavide/PlotJuggler) | Time-series inspection, streaming and plotting for robot signals. | **Source** · [MPL-2.0 code](https://github.com/facontidavide/PlotJuggler/blob/main/LICENSE); plugin terms may differ. |
+| [Meshcat](https://github.com/meshcat-dev/meshcat) | Browser-based 3D visualization with remote scene updates. | **Source** · [MIT code](https://github.com/meshcat-dev/meshcat/blob/master/LICENSE); browser visualizer, without robot dynamics. |
+| [Rerun](https://github.com/rerun-io/rerun) | Multimodal data logging, visualization and recording/query tools. | **Source** · [MIT](https://github.com/rerun-io/rerun/blob/main/LICENSE-MIT) or [Apache-2.0](https://github.com/rerun-io/rerun/blob/main/LICENSE-APACHE); hosted services/features are separate. |
 
 ## Recording formats and data transport
 
-| Project and official guide | What it provides | Availability and conditions |
+| Project | What it provides | Available artifacts and terms |
 |---|---|---|
-| [MCAP](https://github.com/foxglove/mcap) · [guide](https://github.com/foxglove/mcap/blob/main/README.md) | Timestamped message-log format and reader/writer libraries. | Storage/serialization layer; application schemas define what the messages mean. [MIT code](https://github.com/foxglove/mcap/blob/main/LICENSE). |
-| [rosbag2](https://github.com/ros2/rosbag2) · [guide](https://github.com/ros2/rosbag2/blob/rolling/README.md) | Recording and playback of ROS 2 messages with storage plugins. | Select a storage backend and compatible message types/QoS. [Apache-2.0 code](https://github.com/ros2/rosbag2/blob/rolling/LICENSE); recording messages does not by itself create a policy-training dataset. |
-| [Eclipse Zenoh](https://github.com/eclipse-zenoh/zenoh) · [guide](https://github.com/eclipse-zenoh/zenoh/blob/main/README.md) | Distributed data transport with pub/sub, queries and storage integrations. | Middleware component; configure networking, schemas and application behavior. [Apache-2.0 / EPL-2.0 licensing](https://github.com/eclipse-zenoh/zenoh/blob/main/LICENSE); inspect the applicable option and component notices. |
+| [MCAP](https://github.com/foxglove/mcap) | Timestamped message-log format and reader/writer libraries. | **Source** · [MIT code](https://github.com/foxglove/mcap/blob/main/LICENSE); application schemas define message meaning. |
+| [rosbag2](https://github.com/ros2/rosbag2) | Recording and playback of ROS 2 messages with storage plugins. | **Source** · [Apache-2.0 code](https://github.com/ros2/rosbag2/blob/rolling/LICENSE); backend, message types and QoS must be compatible. |
+| [Eclipse Zenoh](https://github.com/eclipse-zenoh/zenoh) | Distributed data transport with pub/sub, queries and storage integrations. | **Source** · [Apache-2.0 / EPL-2.0 licensing](https://github.com/eclipse-zenoh/zenoh/blob/main/LICENSE); inspect component notices. |
 
 ## Robot learning and experiment libraries
 
-| Project and official guide | What it provides | Availability and conditions |
+| Project | What it provides | Available artifacts and terms |
 |---|---|---|
-| [LeRobot](https://github.com/huggingface/lerobot) · [guide](https://github.com/huggingface/lerobot/blob/main/README.md) | Robot interfaces, teleoperation, dataset tooling and policy training/inference. | Supported robots and policies have distinct dependencies and configuration. [Apache-2.0 source with additional notices](https://github.com/huggingface/lerobot/blob/main/LICENSE); model and dataset terms remain separate. |
-| [robomimic](https://github.com/ARISE-Initiative/robomimic) · [guide](https://github.com/ARISE-Initiative/robomimic/blob/master/README.md) | Imitation/offline-learning algorithms, dataset utilities and evaluation tooling. | Use the documented dataset and observation/action configuration. [MIT code](https://github.com/ARISE-Initiative/robomimic/blob/master/LICENSE). |
-| [RSL-RL](https://github.com/leggedrobotics/rsl_rl) · [guide](https://github.com/leggedrobotics/rsl_rl/blob/main/README.md) | GPU-oriented reinforcement-learning library used in robot-control workflows. | Pair with an environment and its observation/action interface; this library is not itself a robot simulator. [BSD-3-Clause code](https://github.com/leggedrobotics/rsl_rl/blob/main/LICENSE). |
-| [Stable-Baselines3](https://github.com/DLR-RM/stable-baselines3) · [guide](https://github.com/DLR-RM/stable-baselines3/blob/master/README.md) | Reinforcement-learning implementations and experiment utilities. | General learning library; robotics requires a compatible environment and task-specific setup. [MIT code](https://github.com/DLR-RM/stable-baselines3/blob/master/LICENSE). |
+| [LeRobot](https://github.com/huggingface/lerobot) | Robot interfaces, teleoperation, dataset tooling and policy training/inference. | **Source** · [Apache-2.0 source with additional notices](https://github.com/huggingface/lerobot/blob/main/LICENSE); robot/policy dependencies and data/weight terms are separate. |
+| [robomimic](https://github.com/ARISE-Initiative/robomimic) | Imitation/offline-learning algorithms, dataset utilities and evaluation tooling. | **Source** · [MIT code](https://github.com/ARISE-Initiative/robomimic/blob/master/LICENSE); use the matching observation/action and dataset configuration. |
+| [RSL-RL](https://github.com/leggedrobotics/rsl_rl) | GPU-oriented reinforcement-learning library used in robot-control workflows. | **Source** · [BSD-3-Clause code](https://github.com/leggedrobotics/rsl_rl/blob/main/LICENSE); pair with a compatible robot environment. |
+| [Stable-Baselines3](https://github.com/DLR-RM/stable-baselines3) | Reinforcement-learning implementations and experiment utilities. | **Source** · [MIT code](https://github.com/DLR-RM/stable-baselines3/blob/master/LICENSE); requires a compatible environment. |
 
 ## Choosing components
 
@@ -97,9 +101,9 @@ Record software revisions, robot descriptions, calibration and message/data sche
 
 ## Contributing and review
 
-Suggest an entry or correction through an issue or pull request. Include an official project or repository, a concrete description of the available artifacts, and the upstream license or access conditions. Keep entries in this root README and place them in the most specific section. Useful projects under any open-source license family are welcome; identify restrictions on separate weights, designs, data, assets or dependencies.
+Suggest additions or corrections through an issue or pull request. Include the official source, available artifacts, upstream license/access conditions and the most specific category. Keep entries in this root README; projects across open-source license families are welcome. Label restrictions on separate weights, designs, data, assets or dependencies.
 
-This is a curated discovery directory, not a ranking or a claim that every project has been installed or reproduced. Review dates describe source inspection, not runtime testing. Links and release conditions can change; use the upstream release and its notices for your actual setup.
+The review date records source inspection. Entries are discovery resources, not rankings or reproduced results. Check the selected upstream release and its notices before use.
 
 ## License
 
