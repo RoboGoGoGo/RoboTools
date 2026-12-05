@@ -1,5 +1,7 @@
 # Awesome Robotics Software and Tools
 
+**Website directory:** [Browse on RoboGoGoGo](https://robogogogo.com/resource/robotools/).
+
 A curated guide to robotics software: middleware, control, planning, estimation, perception, visualization, recording and robot learning.
 
 **35 curated projects and resources.** Baseline source review: **2 December 2026**;
