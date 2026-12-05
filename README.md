@@ -1,10 +1,11 @@
 # Awesome Robotics Software and Tools
 
-A curated guide to open-source robotics software: middleware, control, planning, estimation, perception, visualization, recording and robot learning.
+A curated guide to robotics software: middleware, control, planning, estimation, perception, visualization, recording and robot learning.
 
-**29 curated projects and resources.** Last source review: **2 December 2026**.
+**35 curated projects and resources.** Baseline source review: **2 December 2026**;
+asset preparation, collection and generation sources updated **5 December 2026**.
 
-Choose components by their role in the robotics stack. RoboSim indexes simulators, RoboModels indexes policies/checkpoints, and RoboTeleop indexes operator interfaces and collection systems. Entries span open-source license families.
+Choose components by their role in the robotics stack. RoboSim indexes simulators, RoboModels indexes policies/checkpoints, and RoboTeleop indexes operator interfaces and collection systems. Entries span open-source license families; related source-available tools with custom conditions are identified separately.
 
 **Availability:** **Source** means upstream code is public. Optional professional features, hosted services, plugins and dependencies may have separate terms. Choose a compatible release or ROS distribution across the stack.
 
@@ -16,6 +17,8 @@ Choose components by their role in the robotics stack. RoboSim indexes simulator
 - [Visualization and debugging](#visualization-and-debugging)
 - [Recording formats and data transport](#recording-formats-and-data-transport)
 - [Robot learning and experiment libraries](#robot-learning-and-experiment-libraries)
+- [Asset preparation and data generation](#asset-preparation-and-data-generation)
+- [Related generation tools with additional license conditions](#related-generation-tools-with-additional-license-conditions)
 - [Choosing components](#choosing-components)
 - [Related directories](#related-directories)
 - [Contributing and review](#contributing-and-review)
@@ -35,6 +38,7 @@ Choose components by their role in the robotics stack. RoboSim indexes simulator
 | Project | What it provides | Available artifacts and terms |
 |---|---|---|
 | [Pinocchio](https://github.com/stack-of-tasks/pinocchio) | Rigid-body kinematics, dynamics and derivatives for articulated robots. | **Source** · [BSD-2-Clause code](https://github.com/stack-of-tasks/pinocchio/blob/master/LICENSE); requires an articulated robot model. |
+| [MPlib](https://github.com/haosulab/MPlib) | Robot motion planning with Python/C++ interfaces, used by ManiSkill's programmed demonstration tools. | **Source** · [MIT code](https://github.com/haosulab/MPlib/blob/main/LICENSE); provide the robot model, collision world and a matching native control/execution path. |
 | [OMPL](https://github.com/ompl/ompl) | Sampling-based motion-planning algorithms. | **Source** · [BSD-3-Clause code](https://github.com/ompl/ompl/blob/main/LICENSE); supply validity checks and state-space definitions. |
 | [Klampt](https://github.com/krishauser/Klampt) | Robot modeling, planning, simulation and visualization toolkit. | **Source** · [BSD-3-Clause code](https://github.com/krishauser/Klampt/blob/master/LICENSE); optional dependencies carry separate notices. |
 | [CasADi](https://github.com/casadi/casadi) | Symbolic differentiation and numerical optimization for control problems. | **Source** · [LGPL-3.0 license](https://github.com/casadi/casadi/blob/main/LICENSE.txt); solver plugins may add terms. |
@@ -80,6 +84,33 @@ Choose components by their role in the robotics stack. RoboSim indexes simulator
 | [RSL-RL](https://github.com/leggedrobotics/rsl_rl) | GPU-oriented reinforcement-learning library used in robot-control workflows. | **Source** · [BSD-3-Clause code](https://github.com/leggedrobotics/rsl_rl/blob/main/LICENSE); pair with a compatible robot environment. |
 | [Stable-Baselines3](https://github.com/DLR-RM/stable-baselines3) | Reinforcement-learning implementations and experiment utilities. | **Source** · [MIT code](https://github.com/DLR-RM/stable-baselines3/blob/master/LICENSE); requires a compatible environment. |
 
+## Asset preparation and data generation
+
+| Project | What it provides | Available artifacts and terms |
+|---|---|---|
+| [CoACD](https://github.com/SarahWeiii/CoACD) | Approximate convex decomposition for preparing collision geometry from 3D meshes. | **Source** · [MIT code](https://github.com/SarahWeiii/CoACD/blob/main/LICENSE); collision proxies still require scale, contact and task-specific validation. |
+| [EmbodiedGen](https://github.com/HorizonRobotics/EmbodiedGen) | Image/text-to-asset and scene generation with simulator-oriented physical preparation and conversion tools. | **Source** · [Apache-2.0 code](https://github.com/HorizonRobotics/EmbodiedGen/blob/master/LICENSE); selected generation models/services and input assets have separate terms. Asset generation alone does not supply robot action trajectories. |
+| [obj2mjcf](https://github.com/kevinzakka/obj2mjcf) | Processes OBJ materials/submeshes into MuJoCo MJCF and optionally uses CoACD for collision decomposition. | **Archived source** · [MIT code](https://github.com/kevinzakka/obj2mjcf/blob/main/LICENSE); keep source asset attribution and validate the resulting physical model. |
+| [ObjaTHOR](https://github.com/allenai/objathor) | Asset annotation and import tooling for AI2-THOR, including external object preparation. | **Source** · [Apache-2.0 code](https://github.com/allenai/objathor/blob/main/LICENSE); THOR/runtime dependencies and original object terms remain separate. |
+
+Use asset tools to prepare geometry and physical representations, then use
+robot controllers/planners to execute behavior and record observations/actions.
+[ManiSkill collection tools](https://maniskill.readthedocs.io/en/latest/user_guide/data_collection/index.html)
+cover motion planning and teleoperation; [RoboTwin expert-code generation](https://robotwin-platform.github.io/doc/usage/expert-code-gen.html)
+can author/refine task control logic. Their native environments and collection
+formats are indexed in [RoboSim](https://github.com/RoboGoGoGo/RoboSim#assets-demonstrations-and-generation-paths)
+and [RoboData](https://github.com/RoboGoGoGo/RoboData#how-simulation-demonstrations-are-generated).
+
+## Related generation tools with additional license conditions
+
+Public source, generated demonstrations and third-party assets can have
+different terms. This section identifies the publisher's custom code license
+explicitly rather than classifying every public repository as permissive code.
+
+| Project | What it provides | Available artifacts and terms |
+|---|---|---|
+| [MimicGen](https://github.com/NVlabs/mimicgen) | Adapts source human demonstrations to new task-reset conditions using native simulator/environment interfaces. | **Source available** · [NVIDIA code license](https://github.com/NVlabs/mimicgen/blob/main/LICENSE), limited to non-commercial research/evaluation; datasets are separately released under CC BY 4.0. Use its [source/generated data guide](https://mimicgen.github.io/docs/datasets/mimicgen_corl_2023.html) and matching task interface. |
+
 ## Choosing components
 
 | Need | Starting points |
@@ -89,6 +120,8 @@ Choose components by their role in the robotics stack. RoboSim indexes simulator
 | Dynamics and optimal control | Pinocchio, Drake, Crocoddyl, CasADi, Ruckig |
 | Mapping and localization | RTAB-Map, ORB-SLAM3, SLAM Toolbox, GTSAM |
 | Geometry and point clouds | Open3D, PCL, FCL |
+| Prepare collision geometry or simulator assets | CoACD, obj2mjcf, ObjaTHOR, EmbodiedGen |
+| Generate robot demonstrations | MPlib with native task programs; ManiSkill/RoboTwin collection tools; MimicGen under its documented conditions |
 | Inspect robot state and failures | RViz 2, PlotJuggler, Meshcat, Rerun |
 | Record and transport observations | rosbag2, MCAP, Zenoh |
 | Train from demonstrations or interaction | LeRobot, robomimic, RSL-RL, Stable-Baselines3 |
@@ -102,6 +135,12 @@ Record software revisions, robot descriptions, calibration and message/data sche
 ## Contributing and review
 
 Suggest additions or corrections through an issue or pull request. Include the official source, available artifacts, upstream license/access conditions and the most specific category. Keep entries in this root README; projects across open-source license families are welcome. Label restrictions on separate weights, designs, data, assets or dependencies.
+
+The baseline review date records source inspection. The six planning/asset/
+generation additions and linked collection guides were checked on 5 December
+2026; other rows retain the baseline date. obj2mjcf is archived, and MimicGen's
+code and dataset terms are deliberately distinguished. Tools and generators
+were not installed or benchmarked as part of this directory update.
 
 The review date records source inspection. Entries are discovery resources, not rankings or reproduced results. Check the selected upstream release and its notices before use.
 
