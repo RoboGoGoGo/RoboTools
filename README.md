@@ -4,8 +4,8 @@
 
 A curated guide to robotics software: middleware, control, planning, estimation, perception, visualization, recording and robot learning.
 
-**35 curated projects and resources.** Baseline source review: **2 December 2026**;
-asset preparation, collection and generation sources updated **5 December 2026**.
+**36 curated projects and resources.** Baseline source review: **2 December 2026**;
+asset preparation, collection and generation sources updated **5 December 2026**; agent-execution sources checked **6 December 2026**.
 
 Choose components by their role in the robotics stack. RoboSim indexes simulators, RoboModels indexes policies/checkpoints, and RoboTeleop indexes operator interfaces and collection systems. Entries span open-source license families; related source-available tools with custom conditions are identified separately.
 
@@ -81,6 +81,7 @@ Choose components by their role in the robotics stack. RoboSim indexes simulator
 
 | Project | What it provides | Available artifacts and terms |
 |---|---|---|
+| [Agent as Policy](https://github.com/agent-as-policy-2026/agent-as-policy) | Fixed-model robot-agent execution through calibrated observations, runtime programs, motion requests and experience reuse. | **Execution framework** · [Apache-2.0 code](https://github.com/agent-as-policy-2026/agent-as-policy/blob/main/LICENSE) · [official project and December update](https://agent-as-policy-2026.github.io/). Hosted model access, robot hardware, calibration and any task demonstrations remain separate requirements. |
 | [LeRobot](https://github.com/huggingface/lerobot) | Robot interfaces, teleoperation, dataset tooling and policy training/inference. | **Source** · [Apache-2.0 source with additional notices](https://github.com/huggingface/lerobot/blob/main/LICENSE); robot/policy dependencies and data/weight terms are separate. |
 | [robomimic](https://github.com/ARISE-Initiative/robomimic) | Imitation/offline-learning algorithms, dataset utilities and evaluation tooling. | **Source** · [MIT code](https://github.com/ARISE-Initiative/robomimic/blob/master/LICENSE); use the matching observation/action and dataset configuration. |
 | [RSL-RL](https://github.com/leggedrobotics/rsl_rl) | GPU-oriented reinforcement-learning library used in robot-control workflows. | **Source** · [BSD-3-Clause code](https://github.com/leggedrobotics/rsl_rl/blob/main/LICENSE); pair with a compatible robot environment. |
